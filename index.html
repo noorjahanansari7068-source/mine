@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title >Happy Birthday, My Love!</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #ffe6f0, #ffccdd);
+    color: #4a154b;
+    margin: 0; padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  #login-section, #content-section {
+    max-width: 900px;
+    width: 90%;
+    margin: 3rem auto;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 0 15px rgba(74, 21, 75, 0.25);
+    padding: 2rem;
+  }
+  #login-section { text-align: center; }
+  input[type="password"] {
+    padding: 0.7rem;
+    font-size: 1rem;
+    border-radius: 10px;
+    border: 1px solid #ff85a2;
+    outline: none;
+    margin-right: 0.5rem;
+  }
+  button.login-btn, button#wish-btn, button#music-btn {
+    background: #ff85a2;
+    border: none;
+    color: white;
+    padding: 0.7rem 1.2rem;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0.3s ease;
+  }
+  button:hover {
+    background: #e05270;
+  }
+  .error {
+    color: red;
+    margin-top: 1rem;
+  }
+  header {
+    text-align: center;
+    padding: 2rem;
+  }
+  header h1 {
+    font-size: 3rem;
+    margin-bottom: 0.2rem;
+  }
+  header p {
+    font-size: 1.2rem;
+    font-style: italic;
+  }
+  section { padding: 2rem; }
+  h2 {
+    border-bottom: 3px solid #ff85a2;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+  }
+  .gallery {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+  }
+  .gallery img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 3px 8px rgba(74, 21, 75, 0.3);
+    cursor: pointer;
+    transition: transform 0.3s ease;
+  }
+  .gallery img:hover { transform: scale(1.1); }
+  .timeline { list-style: none; padding-left: 0; }
+  .timeline li { margin-bottom: 1rem; }
+  
+  #wish-box {
+    font-size: 1.3rem;
+    margin: 1.5rem 0 2rem 0;
+    font-weight: bold;
+    opacity: 1;
+    transform: scale(1);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  #wish-box.hide { opacity: 0; transform: scale(0.9); }
+  #content-section {
+    display: none;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+  }
+  #content-section.active { display: block; opacity: 1; }
+  #music-btn {
+    margin-top: 1rem;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  /* Floating elements container */
+#floating-effects {
+  position: fixed;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  overflow: hidden;
+  z-index: 0; /* stay behind content */
+  pointer-events: none;
+}
+
+/* Hearts, balloons, confetti */
+.floating {
+  position: absolute;
+  bottom: -50px;
+  animation: floatUp linear forwards;
+  opacity: 0.8;
+}
+
+/* Floating animation */
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(0.8); opacity: 1; }
+  100% { transform: translateY(-110vh) scale(1.2); opacity: 0; }
+}
+#starry-bg {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: -1; /* behind content */
+  background:#ff85a2;
+  /* display: none; */
+}
+
+
+</style>
+</head>
+<body>
+  <canvas id="starry-bg"></canvas>
+
+  <div id="floating-effects"></div>
+
+
+<div id="login-section">
+  <h2>I Have a surpriseee....!</h2>
+  <input type="password" id="password" placeholder="Enter password" />
+  <button class="login-btn" onclick="login()">Login</button>
+  <div class="error" id="error-msg"></div>
+</div>
+
+<div id="content-section">
+  <header>
+    <h1>Happy Birthday, My Love!<br>
+    Moti </h1>
+    <p>You are the moonlight of my everynight. </p>
+    <button id="music-btn" onclick="toggleMusic()"> 🎵 </button>
+  </header>
+
+  <section>
+    <h2>I wish U</h2>
+    <button id="wish-btn" onclick="generateWish()"> ❤️ </button>
+    <div id="wish-box">Click the button to see your special wish!</div>
+  </section>
+
+  <section>
+    <h2>Gallery</h2>
+    <div class="gallery">
+      <img src="im5.jpg" alt="Photo 1" />
+      <img src="im8.jpg" alt="Photo 2" />
+      <img src="im3.png" alt="Photo 3" />
+      <img src="im4.jpg" alt="Photo 4" />
+      <img src="set2.jpg" alt="Photo 5" />
+      <img src="im7.jpg" alt="Photo 6" />
+      <img src="im9.jpg" alt="Photo 7" />
+    </div>
+  </section>
+  
+</div>
+
+<audio id="bg-music" loop autoplay>
+  <!-- paste here the music link -->
+  <source src="" type="audio/mpeg">
+</audio>
+
+
+<section>
+  <h2>Countdown to Your Special Day</h2>
+  <div id="countdown" class="countdown-box">Loading...</div>
+  
+</section>
+<style>.countdown-box {
+  padding: 0.7rem 1rem;                  /* similar to input padding */
+  font-size: 1rem;                        /* same size as input text */
+  border-radius: 10px;                     /* same as login input */
+  border: 1px solid #ff85a2;              /* matching pink border */
+  outline: none;
+  text-align: center;                      /* center numbers */
+  width: 200px;                            /* similar width to login input */
+  margin: 1rem auto;                       /* center horizontally */
+  background: white;                       /* same as input background */
+  box-shadow: 0 2px 6px rgba(74,21,75,0.15); /* subtle shadow */
+}
+</style>
+
+<script>
+  // --- Starry Background + Name ---
+const canvas = document.getElementById("starry-bg");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let stars = [];
+const STAR_COUNT = 250;
+const nameText = " MOTI 💖 ";  // 👉 change this to her name
+let namePoints = [];
+
+// Create random stars
+function createStars() {
+  stars = [];
+  for (let i = 0; i < STAR_COUNT; i++) {
+    stars.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      size: Math.random() * 2,
+      speed: Math.random() * 0.5 + 0.2
+    });
+  }
+}
+
+// Draw text to get star positions
+function createNameStars() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.font = "bold 160px 'Great Vibes', cursive"; // romantic font
+  ctx.textAlign = "center";
+  ctx.fillText(nameText, canvas.width / 2, canvas.height / 2);
+
+  const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+  namePoints = [];
+
+  for (let y = 0; y < imageData.height; y += 4) {
+    for (let x = 0; x < imageData.width; x += 4) {
+      const index = [(y * imageData.width + x) * 4+3];
+      if (imageData.data[index + 3] > 128) { // pixel not transparent
+        namePoints.push({ x, y });
+      }
+    }
+  }
+}
+
+// Animate stars
+function animateStars() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = "white";
+  
+  stars.forEach((star, i) => {
+    // Move stars upwards
+    star.y -= star.speed;
+    if (star.y < 0) {
+      star.y = canvas.height;
+      star.x = Math.random() * canvas.width;
+    }
+
+    // Transition stars into forming the name
+    if (i < namePoints.length) {
+      let target = namePoints[i];
+      star.x += (target.x - star.x) * 0.02;
+      star.y += (target.y - star.y) * 0.02;
+    }
+
+    ctx.beginPath();
+    ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  requestAnimationFrame(animateStars);
+}
+
+// Resize handler
+window.addEventListener("resize", () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  createStars();
+  createNameStars();
+});
+
+// Init
+createStars();
+createNameStars();
+animateStars();
+
+  function createFloatingElement(type) {
+  const elem = document.createElement("div");
+  elem.classList.add("floating");
+  
+  // Random horizontal position
+  elem.style.left = Math.random() * window.innerWidth + "px";
+  
+  // Random animation speed (between 4–10 seconds)
+  const duration = Math.random() * 6 + 4;
+  elem.style.animationDuration = duration + "s";
+  
+  // Content based on type
+  if (type === "heart") {
+    elem.textContent = "❤️";
+    elem.style.fontSize = Math.random() * 20 + 20 + "px";
+  } else if (type === "balloon") {
+    elem.textContent = "🎈";
+    elem.style.fontSize = Math.random() * 30 + 30 + "px";
+  } else if (type === "confetti") {
+    elem.textContent = "🎉";
+    elem.style.fontSize = Math.random() * 15 + 15 + "px";
+  }
+
+  document.getElementById("floating-effects").appendChild(elem);
+
+  // Remove element after animation ends
+  setTimeout(() => {
+    elem.remove();
+  }, duration * 1000);
+}
+
+// Keep spawning effects until login
+let floatingInterval = setInterval(() => {
+  const types = ["heart", "balloon", "confetti"];
+  const type = types[Math.floor(Math.random() * types.length)];
+  createFloatingElement(type);
+}, 500); // every 0.5s
+
+// Stop floating when user logs in
+function stopFloatingEffects() {
+  clearInterval(floatingInterval);
+  document.getElementById("floating-effects").innerHTML = "";
+}
+
+  const correctPassword = "moti"; 
+  const bgMusic = document.getElementById("bg-music");
+  const musicBtn = document.getElementById("music-btn");
+
+  function login() {
+    const input = document.getElementById("password").value;
+    const errorMsg = document.getElementById("error-msg");
+    if (input === correctPassword) {
+      document.getElementById("login-section").style.display = "none";
+      const content = document.getElementById("content-section");
+      content.classList.add("active");
+      errorMsg.textContent = "";
+      stopFloatingEffects();
+      document.getElementById("starry-bg").style.display = "block";
+
+
+      generateWish();
+      bgMusic.play().catch(() => {
+        musicBtn.textContent = "🎵 ";
+      });
+    } else {
+      errorMsg.textContent = "Babe try once more ♥";
+    }
+  }
+
+  function toggleMusic() {
+    if (bgMusic.paused) {
+      bgMusic.play();
+      musicBtn.textContent = "🎵 ";
+    } else {
+      bgMusic.pause();
+      musicBtn.textContent = "🎵 ";
+    }
+  }
+
+  const birthdayWishes = [
+    "You’re my sunshine on a cloudy day. Happy Birthday, love!",
+    "Every moment with you is magic — wishing you endless happiness.",
+    "You make my heart smile. Happiest Birthday to the one I adore!",
+    "Here’s to many more birthdays celebrating the beautiful you.",
+    "You’re the reason every day feels like a celebration. Happy Birthday!"
+  ];
+
+  function generateWish() {
+    const wishBox = document.getElementById("wish-box");
+    wishBox.classList.add("hide");
+    setTimeout(() => {
+      const randomIndex = Math.floor(Math.random() * birthdayWishes.length);
+      wishBox.textContent = birthdayWishes[randomIndex];
+      wishBox.classList.remove("hide");
+    }, 300);
+  }
+
+  // Countdown
+  function updateCountdown() {
+    const birthday = new Date('2025-10-12T00:00:00'); 
+    const now = new Date();
+    const timeDiff = birthday - now;
+    const countdownBox = document.getElementById('countdown');
+
+    if (timeDiff <= 0) {
+      countdownBox.textContent = '🎉 Happy Birthday! 🎉';
+    } else {
+      const days = Math.floor(timeDiff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((timeDiff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((timeDiff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((timeDiff % (1000 * 60)) / 1000);
+      countdownBox.textContent = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+    }
+  }
+  setInterval(updateCountdown, 1000);
+</script>
+
+
+</body>
+</html>
